@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rep Counter</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="icon-192.png">
 <style>
 :root{--bg:#0b0d10;--card:#161a20;--line:#252b34;--fg:#f2f5f7;--mut:#8b95a1;--acc:#c6ff3d;--warn:#ff6b4a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -20,6 +23,64 @@ h1{font-size:28px;margin:8px 0 4px}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .chip{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 8px;font-weight:600}
 .chip.on{border-color:var(--acc);color:var(--acc)}
+.sel{font-size:14px;color:var(--mut);margin:-2px 0 10px}
+.sel b{color:var(--acc)}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cat-h{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:2px solid transparent;border-radius:14px;padding:15px 14px;font-weight:700;font-size:16px;text-align:left}
+.cat-h .c{color:var(--mut);font-weight:500;font-size:13px;margin-left:8px}
+.cat-h .ar{color:var(--mut);transition:transform .15s}
+.cat-h.open{border-color:var(--acc);color:var(--acc)}
+.cat-h.open .ar{transform:rotate(180deg)}
+.cat-p{grid-column:1/-1;background:var(--card);border-radius:14px;padding:4px 8px 8px}
+.ex{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--line);border:2px solid transparent;border-radius:10px;padding:13px 12px;margin-top:6px;font-weight:600;text-align:left}
+.ex.on{border-color:var(--acc);color:var(--acc)}
+.tg{font-size:11px;font-weight:600;color:var(--mut);background:var(--bg);border-radius:6px;padding:2px 6px;margin-left:8px}
+.cat-e{color:var(--mut);font-size:13px;padding:10px 8px 6px}
+.hh{display:flex;align-items:center;justify-content:space-between}
+.hday{font-size:13px;color:var(--mut);margin:14px 0 6px}
+.hrow{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:12px;padding:11px 14px;margin-bottom:6px}
+.hs{font-size:13px;color:var(--mut);margin-top:2px}
+.ht{font-size:13px;color:var(--mut)}
+.hempty{color:var(--mut);font-size:14px;background:var(--card);border-radius:12px;padding:14px}
+#setup .pad{height:28px}
+#man{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:20px;background:var(--bg)}
+#work.manual #man{display:flex}
+#work.manual canvas,#work.manual .hud-reps,#work.manual .ang,#work.manual .hint{display:none}
+.m-ex{font-size:22px;font-weight:700}
+.m-set{font-size:20px;color:var(--mut)}
+.m-set b{font-size:72px;color:var(--acc);line-height:1}
+.m-tgt{color:var(--mut);margin-bottom:18px}
+#mDone{background:var(--acc);color:#111;font-weight:800;font-size:24px;border-radius:22px;padding:28px 20px;width:100%;max-width:420px;line-height:1.25}
+#mDone small{display:block;font-size:14px;font-weight:600;opacity:.7;margin-top:4px}
+.ctl{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.ln{display:flex;align-items:center;gap:8px}
+.pager{display:flex;gap:6px;margin:4px 0 4px}
+.pg{flex:1;background:var(--card);border-radius:10px;padding:10px 0;font-weight:700;font-size:15px;color:var(--mut)}
+.pg.on{background:var(--acc);color:#111}
+.hday{display:flex;justify-content:space-between}
+.hwrap{position:relative;border-radius:12px;overflow:hidden;margin-bottom:6px;background:#8b1d1d}
+.hdel{position:absolute;right:16px;top:0;bottom:0;display:flex;align-items:center;font-weight:700;font-size:14px}
+.hwrap .hrow{margin:0;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .15s}
+.hwrap .hrow.drag{transition:none}
+#clrHist{background:rgba(255,107,74,.15);color:var(--warn);border-radius:10px;padding:8px 14px;font-weight:700;font-size:13px;text-transform:none;letter-spacing:0}
+#dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:24px}
+#dlg.on{display:flex}
+.dbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;width:100%;max-width:340px}
+#dlgMsg{white-space:pre-line;font-size:17px;font-weight:600;line-height:1.4;margin-bottom:18px}
+.dbtns{display:flex;gap:10px}
+.dbtns button{flex:1;padding:14px 0;border-radius:12px;font-weight:800;font-size:16px;background:var(--line)}
+#dlgYes{background:var(--warn);color:#111}
+.hint2{font-size:12px;color:var(--mut);margin:6px 2px 0}
+.hint2:empty{display:none}
+.prog{display:flex;align-items:center;gap:4px}
+.prog button{width:34px;height:34px;border-radius:10px;background:var(--line);font-size:18px;line-height:1;font-weight:700}
+.prog button.on{background:var(--acc);color:#111}
+.prog select{height:34px;border-radius:10px;border:0;background:var(--line);color:var(--fg);font:inherit;font-weight:700;padding:0 6px}
+.prog select.off{opacity:.45}
+.seg.sm button{padding:6px 10px;font-size:13px}
+.plan{font-size:13px;color:var(--acc);margin:-2px 4px 8px}
+.plan:empty{display:none}
+.row{flex-wrap:wrap;gap:6px 10px}
 .row{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:8px}
 .row b{font-size:15px}
 .step{display:flex;align-items:center;gap:6px}
@@ -78,20 +139,36 @@ canvas.mirror{transform:scaleX(-1)}
   <p class="sub">Prop your phone up, press start, and just train. The camera counts for you.</p>
 
   <div class="lbl">Exercise</div>
-  <div class="chips" id="exChips"></div>
+  <div class="sel" id="selEx"></div>
+  <div id="catList"></div>
 
   <div class="lbl">Workout</div>
-  <div class="row"><b>Reps per set</b><div class="step" data-k="reps" data-min="1" data-max="100" data-step="1"></div></div>
   <div class="row"><b>Sets</b><div class="step" data-k="sets" data-min="1" data-max="20" data-step="1"></div></div>
+  <div class="row"><b>Reps</b><div class="ctl">
+    <div class="prog" data-p="rep"><button aria-label="Add reps each set">↑</button><button aria-label="Remove reps each set">↓</button><select aria-label="Reps to add or remove each set"></select></div>
+    <div class="step" data-k="reps" data-min="1" data-max="100" data-step="1"></div></div></div>
+  <div class="plan" id="repPlan"></div>
+  <div class="row"><b>Weight</b><div class="ctl">
+    <div class="prog" data-p="wt"><button aria-label="Add weight each set">↑</button><button aria-label="Remove weight each set">↓</button><select aria-label="Weight to add or remove each set"></select></div>
+    <div class="step" data-k="weight" data-min="0" data-max="999" data-step="5" data-fmt="w"></div></div></div>
+  <div class="plan" id="wtPlan"></div>
   <div class="row"><b>Rest between sets</b><div class="step" data-k="rest" data-min="10" data-max="600" data-step="5" data-fmt="s"></div></div>
 
   <div class="lbl">Options</div>
-  <div class="row"><b>Camera</b><div class="seg" id="camSeg"><button data-v="user">Front</button><button data-v="environment">Back</button></div></div>
+  <div class="row"><b>Pose tracking</b><div class="seg" id="trackSeg"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+  <div class="row" id="rowMode"><b>Tracking</b><div class="seg" id="modeSeg"><button data-v="part">Body part</button><button data-v="angle">Joint angle</button></div></div>
+  <div class="row" id="rowCam"><b>Camera</b><div class="seg" id="camSeg"><button data-v="user">Front</button><button data-v="environment">Back</button></div></div>
   <div class="row"><b>Voice count</b><div class="seg" id="voiceSeg"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
 
   <div class="tip" id="tip"></div>
   <button class="go" id="startBtn">Start workout</button>
   <div class="err" id="err"></div>
+
+  <div class="lbl hh"><span>Completed exercises</span><button id="clrHist">Delete all</button></div>
+  <div class="pager" id="pager"></div>
+  <div id="hist"></div>
+  <div class="hint2" id="histHint">Swipe an entry left, or hold it, to delete.</div>
+  <div class="pad"></div>
 </section>
 
 <section id="work" class="screen">
@@ -106,6 +183,12 @@ canvas.mirror{transform:scaleX(-1)}
     <div class="hint" id="hint">Loading…</div>
     <div class="hud-reps"><span class="n" id="repN">0</span><span class="t"> / <span id="repT">10</span></span></div>
     <div class="ang" id="ang"></div>
+    <div id="man">
+      <div class="m-ex" id="mEx"></div>
+      <div class="m-set">Set <b id="mSet">1</b> of <span id="mTot">3</span></div>
+      <div class="m-tgt" id="mTgt"></div>
+      <button id="mDone"></button>
+    </div>
     <div id="ov">
       <div id="ovT">Rest</div>
       <div id="cdNum">0:00</div>
@@ -126,10 +209,15 @@ canvas.mirror{transform:scaleX(-1)}
   <h1>Workout done</h1>
   <div class="sub" id="sumSub"></div>
   <div class="big" id="sumTotal">0</div>
-  <div class="sub">total reps</div>
+  <div class="sub" id="sumLbl">total reps</div>
   <div id="sumRows"></div>
   <button class="go" id="again">Back to start</button>
 </section>
+
+<div id="dlg" role="dialog" aria-modal="true"><div class="dbox">
+  <div id="dlgMsg"></div>
+  <div class="dbtns"><button id="dlgNo">No</button><button id="dlgYes">Yes</button></div>
+</div></div>
 
 <script>
 "use strict";
@@ -140,34 +228,232 @@ const MODEL_URL = "https://storage.googleapis.com/mediapipe-models/pose_landmark
 /* Landmark indices: shoulder 11/12, elbow 13/14, wrist 15/16, hip 23/24, knee 25/26, ankle 27/28.
    Each rep = angle drops below `low`, then rises above `high`. Tune these numbers if counting feels off. */
 const EX = {
-  squat:  {name:"Squat",       joints:[[23,25,27],[24,26,28]], low:105, high:160, need:"legs", tip:"Place the phone about 2 m away, hip height, whole body in frame. Front or side view both work."},
-  pushup: {name:"Push-up",     joints:[[11,13,15],[12,14,16]], low:95,  high:155, tip:"Put the phone on the floor, side-on to you, so your whole body and arms are visible.", need:"arms"},
-  curl:   {name:"Bicep curl",  joints:[[11,13,15],[12,14,16]], low:55,  high:150, tip:"Face the camera or stand side-on. Keep your upper body and arms in frame. Let your arm fully straighten between reps.", need:"arms"},
-  press:  {name:"Shoulder press", joints:[[11,13,15],[12,14,16]], low:95, high:155, tip:"Face the camera, about 2 m away, with both arms and head in frame.", need:"arms"}
+  squat:  {name:"Squat",       joints:[[23,25,27],[24,26,28]], low:105, high:160, need:"legs", tip:"Place the phone about 2 m away, hip height, whole body in frame. Front or side view both work.",
+    pick:"first", partNeed:"hips or shoulders", trackers:[{label:"hips",sign:1,idx:[23,24]},{label:"shoulders",sign:1,idx:[11,12]},{label:"head",sign:1,idx:[0]}],
+    partTip:"Hips (or shoulders/head if hips are out of frame) are tracked up and down. Whole body not needed. Keep the phone still."},
+  pushup: {name:"Push-up",     joints:[[11,13,15],[12,14,16]], low:95,  high:155, tip:"Put the phone on the floor, side-on to you, so your whole body and arms are visible.", need:"arms",
+    pick:"first", partNeed:"head", trackers:[{label:"head",sign:1,idx:[0]},{label:"shoulders",sign:1,idx:[11,12]}],
+    partTip:"Your head is tracked going down and up. Phone on the floor, side-on, with your head and shoulders in frame. Keep the phone still."},
+  curl:   {name:"Bicep curl",  joints:[[11,13,15],[12,14,16]], low:55,  high:150, tip:"Face the camera or stand side-on. Keep your upper body and arms in frame. Let your arm fully straighten between reps.", need:"arms",
+    pick:"best", partNeed:"hand and shoulder", trackers:[{label:"right hand",sign:-1,idx:[15],ref:[11]},{label:"left hand",sign:-1,idx:[16],ref:[12]}],
+    partTip:"Your hand is tracked relative to your shoulder. Only your upper body needs to be in frame. Lower the hand fully between reps."},
+  press:  {name:"Shoulder press", joints:[[11,13,15],[12,14,16]], low:95, high:155, tip:"Face the camera, about 2 m away, with both arms and head in frame.", need:"arms",
+    pick:"best", partNeed:"hand and shoulder", trackers:[{label:"right hand",sign:-1,idx:[15],ref:[11]},{label:"left hand",sign:-1,idx:[16],ref:[12]}],
+    partTip:"Your hand is tracked relative to your shoulder. Only your upper body needs to be in frame. Start with hands at shoulder height."}
 };
 
+/* Exercise categories. To add an exercise: define it in EX above, then add its key to one or more lists below. */
+const CATS = [
+  {id:"arms",  name:"Arms",   ex:["curl","hammer","press","lateral","rear","face","pushdown","diamond","ohext"]},
+  {id:"chest", name:"Chest",  ex:["pushup","bench","incline","dbfly"]},
+  {id:"core",  name:"Core",   ex:["plank","deadbug","cablecrunch","revcrunch"]},
+  {id:"back",  name:"Back",   ex:["pulldown","pullup","chinup","assisted","row","cablerow"]},
+  {id:"legs",  name:"Legs",   ex:["squat","goblet","split","legpress","rdl","legcurl","glute","calf"]}
+];
+let openCat = (CATS.find(c => c.ex.includes(cfg_exercise_boot())) || {}).id || null;
+function cfg_exercise_boot(){ try { return (JSON.parse(localStorage.getItem("repcfg") || "{}")).exercise || "squat"; } catch(e){ return "squat"; } }
+function catHTML(){
+  const cells = CATS.map(c => {
+    const n = c.ex.filter(k => EX[k]).length;
+    return `<button class="cat-h ${openCat===c.id?"open":""}" data-cat="${c.id}"><span>${c.name}<span class="c">${n}</span></span><span class="ar">▾</span></button>`;
+  });
+  const oi = CATS.findIndex(c => c.id === openCat);
+  if (oi >= 0){
+    const items = CATS[oi].ex.filter(k => EX[k]);
+    const body = items.length
+      ? items.map(k => `<button class="ex ${cfg.exercise===k?"on":""}" data-ex="${k}"><span>${EX[k].name}${EX[k].manualOnly?`<span class="tg">no camera</span>`:""}</span>${cfg.exercise===k?"<span>✓</span>":""}</button>`).join("")
+      : `<div class="cat-e">No exercises yet</div>`;
+    cells.splice((oi % 2 === 0 ? oi + 1 : oi) + 1, 0, `<div class="cat-p">${body}</div>`);   // panel goes under the row, full width
+  }
+  return `<div class="cats">${cells.join("")}</div>`;
+}
+
+/* Extra exercises. Body-part tracking only (no joint-angle version), so Joint angle mode uses the same tracking.
+   sign +1 = the working part of the rep moves DOWN on screen, -1 = UP.  manualOnly = no camera tracking, use the Set done button. */
+const hand = s => [{label:"right hand",sign:s,idx:[15],ref:[11]},{label:"left hand",sign:s,idx:[16],ref:[12]}];
+const headT = s => [{label:"head",sign:s,idx:[0]},{label:"shoulders",sign:s,idx:[11,12]}];
+const hipsT = s => [{label:"hips",sign:s,idx:[23,24]},{label:"shoulders",sign:s,idx:[11,12]},{label:"head",sign:s,idx:[0]}];
+const mk = (name, trackers, partNeed, partTip, extra = {}) => ({name, trackers, partNeed, partTip, pick:"first", ...extra});
+const mkHand = (name, sign, tip) => mk(name, hand(sign), "hand and shoulder", tip, {pick:"best"});
+const manual = (name, tip) => ({name, manualOnly:true, partTip:tip, tip});
+Object.assign(EX, {
+  hammer:     mkHand("Hammer curl", -1, "Your hand is tracked relative to your shoulder. Upper body in frame. Lower the hand fully between reps."),
+  lateral:    mkHand("Lateral raise", -1, "Face the camera with both arms and shoulders in frame. Your hand is tracked rising toward shoulder height."),
+  rear:       manual("Rear delt fly", "Runs without the camera. Do your set, then tap Set done."),
+  face:       manual("Face pull", "Runs without the camera. Do your set, then tap Set done."),
+  pushdown:   mkHand("Triceps pushdown", 1, "Face the camera, hands and shoulders in frame. Your hand is tracked going down. Start with hands at chest height."),
+  diamond:    mk("Diamond push-up", headT(1), "head", "Your head is tracked going down and up. Phone on the floor, side-on, head and shoulders in frame."),
+  ohext:      mkHand("Overhead triceps extension", 1, "Face or stand side-on to the camera, hands and shoulders in frame. Your hand is tracked lowering behind your head."),
+  dbfly:      mkHand("Dumbbell fly", 1, "Lie on the bench with the phone on the floor beside you, side-on, arms in frame. Your hand is tracked lowering out to the side and rising back up."),
+  bench:      mkHand("Bench press", 1, "Put the phone on the floor beside the bench, side-on, arms in frame. The weight is tracked lowering and rising."),
+  incline:    mkHand("Incline dumbbell press", 1, "Put the phone beside the bench, side-on, arms in frame. The weight is tracked lowering and rising."),
+  pulldown:   mkHand("Lat pulldown", 1, "Face the camera, arms and shoulders in frame. Your hand is tracked pulling down from overhead."),
+  pullup:     mk("Pull-up", headT(-1), "head", "Your head is tracked going up and down. Face the camera, head and shoulders in frame for the whole rep."),
+  chinup:     mk("Chin-up", headT(-1), "head", "Your head is tracked going up and down. Face the camera, head and shoulders in frame for the whole rep."),
+  assisted:   mk("Assisted pull-up", headT(-1), "head", "Your head is tracked going up and down. Face the camera, head and shoulders in frame for the whole rep."),
+  row:        mkHand("Row (dumbbell/barbell)", -1, "Phone side-on, arm and shoulder in frame. Your hand is tracked pulling up toward your body."),
+  cablerow:   manual("Cable row", "Runs without the camera. Do your set, then tap Set done."),
+  plank:      manual("Plank", "Runs without the camera. Hold your plank, then tap Set done."),
+  deadbug:    manual("Dead bug", "Runs without the camera. Do your set, then tap Set done."),
+  cablecrunch:mk("Cable crunch", headT(1), "head", "Phone side-on to you. Your head is tracked crunching down and coming back up."),
+  revcrunch:  mk("Reverse crunch", [{label:"knees",sign:-1,idx:[25,26]}], "knees", "Lie side-on to the phone. Your knees are tracked coming toward your chest and back."),
+  goblet:     mk("Goblet squat", hipsT(1), "hips or shoulders", "Hips (or shoulders/head if hips are out of frame) are tracked up and down. Keep the phone still."),
+  split:      mk("Split squat / lunge", hipsT(1), "hips or shoulders", "Hips (or shoulders/head) are tracked down and up. Side-on or front view, keep the phone still."),
+  legpress:   manual("Leg press", "Runs without the camera. Do your set, then tap Set done."),
+  rdl:        mk("Romanian deadlift", headT(1), "head", "Phone side-on to you. Your head is tracked lowering as you hinge and rising again."),
+  legcurl:    manual("Hamstring curl", "Runs without the camera. Do your set, then tap Set done."),
+  glute:      mk("Glute bridge", [{label:"hips",sign:-1,idx:[23,24]}], "hips", "Lie side-on to the phone, hips in frame. Your hips are tracked lifting and lowering."),
+  calf:       mk("Calf raise", headT(-1), "head", "Stand side-on or facing the phone, head in frame. Your head is tracked rising a few cm. Keep the phone still.", {minRange:0.025})
+});
+const useCamera = () => cfg.track && !(EX[cfg.exercise] && EX[cfg.exercise].manualOnly);
+
 /* ---------- settings ---------- */
-const DEFAULTS = {exercise:"squat", reps:10, sets:3, rest:60, voice:1, facing:"user"};
+const DEFAULTS = {exercise:"squat", reps:10, sets:3, rest:60, voice:1, facing:"user", mode:"part", track:1, weight:50, dir:0, inc:1, wdir:0, winc:5};
 let cfg = {...DEFAULTS};
 try { Object.assign(cfg, JSON.parse(localStorage.getItem("repcfg") || "{}")); } catch(e){}
+let HIST = [], histPage = 0;
+try { HIST = JSON.parse(localStorage.getItem("repHist") || "[]"); if (!Array.isArray(HIST)) HIST = []; } catch(e){ HIST = []; }
+/* Yes / No confirmation that matches the app (the browser's own confirm box says OK / Cancel). */
+function askYesNo(msg){
+  return new Promise(res => {
+    const d = $("#dlg"), done = v => { d.classList.remove("on"); $("#dlgYes").onclick = $("#dlgNo").onclick = d.onclick = null; res(v); };
+    $("#dlgMsg").textContent = msg; d.classList.add("on");
+    $("#dlgYes").onclick = () => done(true);
+    $("#dlgNo").onclick = () => done(false);
+    d.onclick = e => { if (e.target === d) done(false); };
+    try { $("#dlgNo").focus(); } catch(_){}
+  });
+}
+const saveHist = () => { try { localStorage.setItem("repHist", JSON.stringify(HIST)); } catch(e){} };
+const HIST_DAYS = 5;
+const dayStartOf = back => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - back); return d; };
+function pruneHist(){                                   // keep today + the 4 days before it
+  const cutoff = dayStartOf(HIST_DAYS - 1).getTime(), n = HIST.length;
+  HIST = HIST.filter(e => e && e.t >= cutoff);
+  if (HIST.length !== n) saveHist();
+}
+pruneHist();
+function logWorkout(total){
+  if (!S.results.length) return;
+  const k = S.results.length;
+  HIST.unshift({t:Date.now(), ex:cfg.exercise, sets:k, planned:cfg.sets, reps:S.manual ? null : total, manual:!!S.manual,
+    plan:Array.from({length:k}, (_, i) => repsFor(i + 1)), wts:Array.from({length:k}, (_, i) => wtFor(i + 1)), weight:cfg.weight});
+  pruneHist(); histPage = 0; saveHist();
+}
+function entryDetail(e){
+  let d = `${e.sets}/${e.planned} sets`;
+  if (e.manual) d += e.plan && e.plan.length ? " · " + planText(e.plan) : " · manual";
+  else d += ` · ${e.reps} reps`;
+  const w = e.wts && e.wts.length ? e.wts : (e.weight > 0 ? [e.weight] : []);
+  if (w.some(v => v > 0)) d += " · wt " + (w.every(v => v === w[0]) ? w[0] : w.join(" → "));
+  return d;
+}
+function renderHist(){
+  pruneHist();
+  const box = $("#hist"), days = Array.from({length:HIST_DAYS}, (_, i) => dayStartOf(i));
+  if (histPage < 0 || histPage >= HIST_DAYS) histPage = 0;
+  $("#clrHist").style.display = HIST.length ? "" : "none";
+  $("#pager").innerHTML = days.map((_, i) => `<button class="pg ${i === histPage ? "on" : ""}" data-pg="${i}" aria-label="Page ${i + 1}">${i + 1}</button>`).join("");
+  const day = days[histPage], key = day.toDateString();
+  const lbl = histPage === 0 ? "Today" : histPage === 1 ? "Yesterday" : day.toLocaleDateString(undefined, {weekday:"long", month:"short", day:"numeric"});
+  const list = HIST.filter(e => new Date(e.t).toDateString() === key);
+  let html = `<div class="hday"><span>${lbl}</span><span>${list.length} ${list.length === 1 ? "exercise" : "exercises"}</span></div>`;
+  html += list.length ? list.map(e => {
+    const nm = EX[e.ex] ? EX[e.ex].name : e.ex;
+    return `<div class="hwrap"><div class="hdel">Delete</div><div class="hrow" data-t="${e.t}"><div><b>${nm}</b><div class="hs">${entryDetail(e)}</div></div><div class="ht">${new Date(e.t).toLocaleTimeString(undefined, {hour:"numeric", minute:"2-digit"})}</div></div></div>`;
+  }).join("") : `<div class="hempty">Nothing logged on this day.</div>`;
+  box.innerHTML = html;
+  $("#histHint").style.display = list.length ? "" : "none";
+}
+async function deleteEntry(t){
+  const e = HIST.find(x => String(x.t) === String(t)); if (!e) return;
+  const nm = EX[e.ex] ? EX[e.ex].name : e.ex;
+  if (await askYesNo(`Delete this entry?\n${nm}, ${e.sets}/${e.planned} sets`)){ HIST = HIST.filter(x => x !== e); saveHist(); }
+  renderHist();
+}
+/* swipe left (past ~35% of the row) or hold ~0.6 s on an entry to delete it */
+(function(){
+  const box = $("#hist"); let g = null;
+  const reset = () => { if (g){ clearTimeout(g.timer); g.r.classList.remove("drag"); g.r.style.transform = ""; g = null; } };
+  box.addEventListener("contextmenu", e => { if (e.target.closest(".hrow")) e.preventDefault(); });
+  box.addEventListener("pointerdown", e => {
+    const r = e.target.closest(".hrow"); if (!r) return;
+    g = {r, x:e.clientX, y:e.clientY, dx:0, moved:false, t:r.dataset.t};
+    g.timer = setTimeout(() => { if (g && !g.moved){ const t = g.t; reset(); try { navigator.vibrate && navigator.vibrate(20); } catch(_){} deleteEntry(t); } }, 600);
+  });
+  box.addEventListener("pointermove", e => {
+    if (!g) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.moved && Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)){ reset(); return; }     // it's a scroll
+    if (Math.abs(dx) > 8){ g.moved = true; clearTimeout(g.timer); }
+    if (g.moved){ g.dx = Math.min(0, dx); g.r.classList.add("drag"); g.r.style.transform = `translateX(${g.dx}px)`; }
+  });
+  const end = () => {
+    if (!g) return;
+    const go = g.moved && g.dx < -g.r.offsetWidth * 0.35, t = g.t;
+    reset(); if (go) deleteEntry(t);
+  };
+  box.addEventListener("pointerup", end);
+  box.addEventListener("pointercancel", reset);
+  $("#pager").addEventListener("click", e => { const b = e.target.closest("[data-pg]"); if (b){ histPage = +b.dataset.pg; renderHist(); } });
+})();
 const saveCfg = () => { try { localStorage.setItem("repcfg", JSON.stringify(cfg)); } catch(e){} };
+/* Reps for a given set. dir: 1 = add `inc` each set, -1 = subtract `inc` each set, 0 = same every set. Never below 1. */
+const repsFor = n => Math.max(1, cfg.reps + (cfg.dir || 0) * cfg.inc * (n - 1));
+const planText = arr => arr.every(v => v === arr[0]) ? `${arr[0]} reps each` : arr.join(" → ") + " reps";
+/* Weight for a given set (wdir/winc work like reps). Never below 0. */
+const wtFor = n => Math.max(0, cfg.weight + (cfg.wdir || 0) * cfg.winc * (n - 1));
+const wtText = n => wtFor(n) > 0 ? `wt ${wtFor(n)}` : "";
+const setInfo = n => `${repsFor(n)} reps` + (wtFor(n) > 0 ? ` · ${wtText(n)}` : "");
+const PROG = {
+  rep:{d:"dir",  i:"inc",  opts:[0,1,2,3,4,5,6,7,8,9]},
+  wt: {d:"wdir", i:"winc", opts:Array.from({length:11}, (_, i) => i * 5)}
+};
+const plan = (fn, n) => Array.from({length:Math.min(n, 8)}, (_, i) => fn(i + 1));
 const fmtTime = s => Math.floor(s/60) + ":" + String(s%60).padStart(2,"0");
 
 function renderSetup(){
-  $("#exChips").innerHTML = Object.entries(EX).map(([k,v]) =>
-    `<button class="chip ${cfg.exercise===k?"on":""}" data-k="${k}">${v.name}</button>`).join("");
-  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { cfg.exercise = b.dataset.k; saveCfg(); renderSetup(); });
+  if (!EX[cfg.exercise]) cfg.exercise = "squat";
+  $("#selEx").innerHTML = `Selected: <b>${EX[cfg.exercise].name}</b>`;
+  $("#catList").innerHTML = catHTML();
+  $("#catList").onclick = e => {
+    const t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.cat){ openCat = openCat === t.dataset.cat ? null : t.dataset.cat; renderSetup(); }
+    else if (t.dataset.ex){ cfg.exercise = t.dataset.ex; openCat = null; saveCfg(); renderSetup(); }   // picking an exercise closes the list
+  };
   document.querySelectorAll(".step").forEach(st => {
-    const k = st.dataset.k, min = +st.dataset.min, max = +st.dataset.max, step = +st.dataset.step;
+    const k = st.dataset.k, min = +st.dataset.min, max = +st.dataset.max;
+    const step = +st.dataset.step;
+    const r1 = v => Math.round(v * 10) / 10;
     const show = () => st.dataset.fmt === "s" ? fmtTime(cfg[k]) : cfg[k];
     st.innerHTML = `<button>−</button><span>${show()}</span><button>+</button>`;
     const [m, , p] = st.children;
-    m.onclick = () => { cfg[k] = Math.max(min, cfg[k] - step); saveCfg(); renderSetup(); };
-    p.onclick = () => { cfg[k] = Math.min(max, cfg[k] + step); saveCfg(); renderSetup(); };
+    m.onclick = () => { cfg[k] = r1(Math.max(min, cfg[k] - step)); saveCfg(); renderSetup(); };
+    p.onclick = () => { cfg[k] = r1(Math.min(max, cfg[k] + step)); saveCfg(); renderSetup(); };
   });
+  document.querySelectorAll(".prog").forEach(p => {
+    const c = PROG[p.dataset.p], [up, dn, sel] = p.children;
+    if (!c.opts.includes(+cfg[c.i])) cfg[c.i] = c.opts[c.opts.length - 1];       // saved value no longer in the list
+    sel.innerHTML = c.opts.map(n => `<option value="${n}" ${n === +cfg[c.i] ? "selected" : ""}>${n}</option>`).join("");
+    sel.onchange = e => { cfg[c.i] = +e.target.value; saveCfg(); renderSetup(); };
+    sel.classList.toggle("off", !cfg[c.d]);
+    up.classList.toggle("on", cfg[c.d] === 1); dn.classList.toggle("on", cfg[c.d] === -1);
+    up.onclick = () => { cfg[c.d] = cfg[c.d] === 1 ? 0 : 1; saveCfg(); renderSetup(); };
+    dn.onclick = () => { cfg[c.d] = cfg[c.d] === -1 ? 0 : -1; saveCfg(); renderSetup(); };
+  });
+  const arrow = a => a.join(" → ");
+  $("#repPlan").textContent = cfg.dir && cfg.inc ? `Reps: ${arrow(plan(repsFor, cfg.sets))}${cfg.sets > 8 ? " …" : ""}` : "";
+  $("#wtPlan").textContent = cfg.wdir && cfg.winc ? `Weight: ${arrow(plan(wtFor, cfg.sets))}${cfg.sets > 8 ? " …" : ""}` : "";
   document.querySelectorAll("#camSeg button").forEach(b => { b.classList.toggle("on", b.dataset.v === cfg.facing); b.onclick = () => { cfg.facing = b.dataset.v; saveCfg(); renderSetup(); }; });
+  document.querySelectorAll("#trackSeg button").forEach(b => { b.classList.toggle("on", +b.dataset.v === +cfg.track); b.onclick = () => { cfg.track = +b.dataset.v; saveCfg(); renderSetup(); }; });
+  $("#rowMode").style.display = $("#rowCam").style.display = useCamera() ? "" : "none";
+  document.querySelectorAll("#modeSeg button").forEach(b => { b.classList.toggle("on", b.dataset.v === cfg.mode); b.onclick = () => { cfg.mode = b.dataset.v; saveCfg(); renderSetup(); }; });
   document.querySelectorAll("#voiceSeg button").forEach(b => { b.classList.toggle("on", +b.dataset.v === +cfg.voice); b.onclick = () => { cfg.voice = +b.dataset.v; saveCfg(); renderSetup(); }; });
-  $("#tip").textContent = EX[cfg.exercise].tip;
+  const ex0 = EX[cfg.exercise];
+  $("#tip").textContent = !cfg.track ? "Camera off. Do your set, then tap Set done. That counts the set and starts your rest timer."
+    : ex0.manualOnly ? "This exercise can't be tracked by camera. Do your set, then tap Set done to start your rest timer."
+    : (cfg.mode === "part" || !ex0.joints) ? ex0.partTip : ex0.tip;
+  renderHist();
 }
 function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); }
 
@@ -191,7 +477,7 @@ let landmarker = null, mp = null, stream = null, raf = 0, lastVT = -1, wakeLock 
 const video = $("#vid"), cv = $("#cv"), ctx = cv.getContext("2d");
 
 function newSession(){
-  return {state:"idle", set:1, reps:0, phase:"unknown", smooth:null, side:-1, lastRep:0, results:[], startedAt:Date.now(), tracked:null};
+  return {state:"idle", set:1, reps:0, phase:"unknown", smooth:null, side:-1, lastRep:0, results:[], startedAt:Date.now(), tracked:null, dot:null, tk:null, lo:null, hi:null};
 }
 
 /* ---------- setup of model + camera ---------- */
@@ -219,16 +505,18 @@ document.addEventListener("visibilitychange", () => { if (S && document.visibili
 /* ---------- UI helpers ---------- */
 function setHint(t, bad){ const h = $("#hint"); h.textContent = t; h.classList.toggle("bad", !!bad); h.style.display = t ? "" : "none"; }
 function updateUI(){
-  $("#wName").textContent = EX[cfg.exercise].name;
+  $("#wName").textContent = EX[cfg.exercise].name + (wtText(S.set) ? " · " + wtText(S.set) : "");
   $("#wSet").textContent = `Set ${S.set}/${cfg.sets}`;
   $("#repN").textContent = S.reps;
-  $("#repT").textContent = cfg.reps;
+  $("#repT").textContent = repsFor(S.set);
   $("#dots").innerHTML = Array.from({length:cfg.sets}, (_, i) =>
     `<span class="dot ${i < S.results.length ? "done" : ""} ${i === S.set-1 ? "cur" : ""}"></span>`).join("");
   const counting = S.state === "counting", paused = S.state === "paused";
-  $("#pauseBtn").style.display = (counting || paused) ? "" : "none";
+  const live = !S.manual && (counting || paused);
+  $("#flip").style.display = S.manual ? "none" : "";
+  $("#pauseBtn").style.display = live ? "" : "none";
   $("#pauseBtn").textContent = paused ? "Resume" : "Pause";
-  $("#minus").style.display = $("#plus").style.display = (counting || paused) ? "" : "none";
+  $("#minus").style.display = $("#plus").style.display = live ? "" : "none";
 }
 
 /* ---------- countdown overlay (get ready + rest) ---------- */
@@ -258,23 +546,43 @@ async function startWorkout(){
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") await audioCtx.resume();
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("Camera is not available here. Open this page over https:// (or localhost).");
-    await initModel();
-    await initCamera();
+    if (useCamera()){
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("Camera is not available here. Open this page over https:// (or localhost).");
+      await initModel();
+      await initCamera();
+    }
   } catch(e){
     $("#err").textContent = "Couldn't start: " + (e && e.message ? e.message : e);
     $("#startBtn").disabled = false; $("#startBtn").textContent = "Start workout";
     return;
   }
   $("#startBtn").disabled = false; $("#startBtn").textContent = "Start workout";
-  S = newSession();
+  S = newSession(); S.manual = !useCamera();
+  $("#work").classList.toggle("manual", S.manual);
   show("work"); keepAwake();
+  if (S.manual){ S.state = "manual"; updateUI(); renderManual(); return; }
   S.state = "ready"; updateUI(); setHint("Get in position");
-  runCountdown(5, "Get ready", `Set 1 of ${cfg.sets} · ${cfg.reps} reps`, beginSet);
+  runCountdown(5, "Get ready", `Set 1 of ${cfg.sets} · ${setInfo(1)}`, beginSet);
   cancelAnimationFrame(raf); loop();
 }
+function renderManual(){
+  const last = S.set >= cfg.sets;
+  $("#mEx").textContent = EX[cfg.exercise].name;
+  $("#mSet").textContent = S.set; $("#mTot").textContent = cfg.sets;
+  $("#mTgt").textContent = `Target: ${setInfo(S.set)}`;
+  $("#mDone").innerHTML = last ? "Finish exercise<small>last set done</small>" : "Set done<small>start rest timer</small>";
+}
+function manualSetDone(){
+  if (!S || S.state !== "manual") return;
+  S.results.push(1); beep(1200, .3);
+  if (S.set >= cfg.sets){ finish(); return; }
+  S.state = "rest"; updateUI();
+  runCountdown(cfg.rest, "Rest", `${S.results.length} of ${cfg.sets} sets done · next: set ${S.set+1} · ${setInfo(S.set+1)}`, () => {
+    S.set++; S.state = "manual"; beep(1000, .25); say("Go"); updateUI(); renderManual();
+  });
+}
 function beginSet(){
-  S.reps = 0; S.phase = "unknown"; S.smooth = null; S.side = -1;
+  S.reps = 0; S.phase = "unknown"; S.smooth = null; S.side = -1; S.tk = null; S.lo = S.hi = null; S.dot = null;
   S.state = "counting"; beep(1000, .25); say("Go");
   setHint(""); updateUI();
 }
@@ -282,7 +590,7 @@ function addRep(n = 1){
   S.reps = Math.max(0, S.reps + n);
   $("#repN").textContent = S.reps;
   if (n > 0){ cfg.voice ? say(S.reps) : beep(760, .08); }
-  if (S.reps >= cfg.reps) endSet();
+  if (S.reps >= repsFor(S.set)) endSet();
 }
 function endSet(){
   S.results.push(S.reps);
@@ -290,7 +598,7 @@ function endSet(){
   if (S.set >= cfg.sets){ finish(); return; }
   S.state = "rest"; updateUI(); setHint("");
   say("Rest");
-  runCountdown(cfg.rest, "Rest", `${S.results.length} of ${cfg.sets} sets done · next: set ${S.set+1}`, () => { S.set++; beginSet(); });
+  runCountdown(cfg.rest, "Rest", `${S.results.length} of ${cfg.sets} sets done · next: set ${S.set+1} · ${setInfo(S.set+1)}`, () => { S.set++; beginSet(); });
 }
 function finish(early){
   clearInterval(cd.t); $("#ov").classList.remove("on");
@@ -298,12 +606,14 @@ function finish(early){
   if (early && S.state === "counting" && S.reps > 0 && S.results.length < cfg.sets) S.results.push(S.reps);
   if (stream) stream.getTracks().forEach(t => t.stop()); stream = null;
   try { wakeLock && wakeLock.release(); } catch(e){}
-  const total = S.results.reduce((a, b) => a + b, 0), mins = Math.max(1, Math.round((Date.now() - S.startedAt)/60000));
+  const total = S.manual ? S.results.length : S.results.reduce((a, b) => a + b, 0), mins = Math.max(1, Math.round((Date.now() - S.startedAt)/60000));
   const mx = Math.max(1, ...S.results);
   $("#sumTotal").textContent = total;
   $("#sumSub").textContent = `${EX[cfg.exercise].name} · ${S.results.length} of ${cfg.sets} sets · about ${mins} min`;
+  $("#sumLbl").textContent = S.manual ? "sets completed" : "total reps";
   $("#sumRows").innerHTML = S.results.map((r, i) =>
-    `<div class="srow"><span class="l">Set ${i+1}</span><span class="b" style="width:${Math.round(r/mx*60)}%"></span><span class="v">${r}</span></div>`).join("");
+    `<div class="srow"><span class="l">Set ${i+1}</span><span class="b" style="width:${S.manual ? 60 : Math.round(r/mx*60)}%"></span><span class="v">${S.manual ? "✓" : r}</span></div>`).join("");
+  logWorkout(total);
   S.state = "done"; say("Workout complete"); show("sum");
 }
 
@@ -315,7 +625,49 @@ function angleAt(a, b, c){
   if (!m) return null;
   return Math.acos(Math.max(-1, Math.min(1, (v1x*v2x + v1y*v2y)/m))) * 180/Math.PI;
 }
+const MIN_RANGE = 0.04;   // smallest up/down travel (fraction of frame height) that counts as a rep
+function readTracker(lm, t){
+  const vis = t.idx.filter(k => (lm[k].visibility ?? 0) >= .5);
+  if (!vis.length) return null;
+  if (t.ref && !t.ref.every(k => (lm[k].visibility ?? 0) >= .5)) return null;
+  let y = vis.reduce((a, k) => a + lm[k].y, 0) / vis.length;
+  if (t.ref) y -= t.ref.reduce((a, k) => a + lm[k].y, 0) / t.ref.length;
+  const score = vis.reduce((a, k) => a + (lm[k].visibility ?? 0), 0) / vis.length;
+  return {y, pts:vis, score};
+}
+function processPart(lm){
+  const ex = EX[cfg.exercise];
+  let r = S.tk ? readTracker(lm, S.tk) : null;
+  if (!S.tk){
+    const c = ex.trackers.map(x => ({x, r:readTracker(lm, x)})).filter(c => c.r);
+    if (c.length){
+      const pick = ex.pick === "best" ? c.reduce((a, b) => b.r.score > a.r.score ? b : a) : c[0];
+      S.tk = pick.x; r = pick.r; S.sm = null; S.lo = S.hi = null;
+    }
+  }
+  S.tracked = null;
+  if (!r){ S.dot = null; setHint(`Can't see your ${ex.partNeed}. Adjust the camera`, true); $("#ang").textContent = ""; return; }
+  S.dot = r.pts;
+  const s = S.tk.sign * r.y;                      // oriented so the working part of the rep is the HIGH value
+  S.sm = S.sm == null ? s : S.sm + .35 * (s - S.sm);
+  const v = S.sm;
+  if (S.lo == null){ S.lo = S.hi = v; }
+  S.lo = v < S.lo ? v : S.lo + (v - S.lo) * .0015;  // learned range slowly relaxes toward the current position
+  S.hi = v > S.hi ? v : S.hi - (S.hi - v) * .0015;
+  const range = S.hi - S.lo;
+  if (range < (ex.minRange || MIN_RANGE)){ S.phase = "rest"; $("#ang").textContent = ""; setHint("Start your first rep"); return; }
+  const n = (v - S.lo) / range;                    // 0 = resting position, 1 = deepest/highest point
+  $("#ang").textContent = Math.round(n * 100) + "%";
+  setHint("");
+  const now = performance.now();
+  if (S.phase !== "active"){ if (n > .65) S.phase = "active"; }
+  else if (n < .3){
+    S.phase = "rest";
+    if (now - S.lastRep > 500){ S.lastRep = now; addRep(1); }
+  }
+}
 function processPose(lm){
+  if (cfg.mode === "part" || !EX[cfg.exercise].joints) return processPart(lm);
   const ex = EX[cfg.exercise];
   let best = -1, bv = 0;
   ex.joints.forEach((j, i) => { const v = Math.min(...j.map(k => lm[k].visibility ?? 0)); if (v > bv){ bv = v; best = i; } });
@@ -340,6 +692,10 @@ function drawPose(lm){
   const du = new mp.DrawingUtils(ctx);
   du.drawConnectors(lm, mp.PoseLandmarker.POSE_CONNECTIONS, {color:"rgba(255,255,255,.45)", lineWidth:3});
   du.drawLandmarks(lm, {radius:3, color:"#fff"});
+  if (S.dot){
+    ctx.fillStyle = "#c6ff3d";
+    S.dot.forEach(k => { ctx.beginPath(); ctx.arc(lm[k].x*cv.width, lm[k].y*cv.height, 14, 0, 7); ctx.fill(); });
+  }
   if (S.tracked){
     ctx.strokeStyle = "#c6ff3d"; ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.beginPath();
     S.tracked.forEach((k, i) => { const p = lm[k], x = p.x*cv.width, y = p.y*cv.height; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
@@ -356,7 +712,7 @@ function loop(){
   const res = landmarker.detectForVideo(video, performance.now());
   const lm = res.landmarks && res.landmarks[0];
   if (!lm){ if (S.state === "counting") setHint("No body detected. Step back", true); return; }
-  if (S.state === "counting") processPose(lm); else S.tracked = null;
+  if (S.state === "counting") processPose(lm); else { S.tracked = null; S.dot = null; }
   drawPose(lm);
 }
 
@@ -366,7 +722,9 @@ $("#pauseBtn").onclick = () => { S.state = S.state === "paused" ? "counting" : "
 $("#minus").onclick = () => { if (S.reps > 0){ S.reps--; $("#repN").textContent = S.reps; } };
 $("#plus").onclick = () => addRep(1);
 $("#flip").onclick = async () => { cfg.facing = cfg.facing === "user" ? "environment" : "user"; saveCfg(); try { await initCamera(); } catch(e){ setHint("Couldn't switch camera", true); } };
-$("#endBtn").onclick = () => { if (confirm("End the workout now?")) finish(true); };
+$("#endBtn").onclick = async () => { if (await askYesNo("End the workout now?")) finish(true); };
+$("#mDone").onclick = manualSetDone;
+$("#clrHist").onclick = async () => { if (await askYesNo("Delete ALL completed exercise records?\nThis can't be undone.")){ HIST = []; histPage = 0; saveHist(); renderHist(); } };
 $("#again").onclick = () => { show("setup"); renderSetup(); };
 
 renderSetup();
